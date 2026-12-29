@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Meu treino</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2448ff">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Treino">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,7 +14,7 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1220);--card:light-dark(#f2f4fb,#181d30);--ink:light-dark(#10131c,#eef0f7);--mute:light-dark(#5b6275,#9aa1b6);
---blue:#2448ff;--blue2:light-dark(#dfe5ff,#26306b);--orange:#ff5b22;--orange2:light-dark(#ffe3d8,#4a2416);--line:light-dark(#e2e5ef,#273049)}
+--blue:#22e05a;--blue2:light-dark(#0f2a17,#26306b);--orange:#ff5b22;--orange2:light-dark(#ffe3d8,#4a2416);--line:light-dark(#e2e5ef,#273049)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
@@ -47,8 +47,8 @@ section h2{font-size:20px;margin-bottom:10px}
 .ex h3{font-size:16px;font-family:Inter,sans-serif;font-weight:600}
 .ex p{margin:2px 0 0;font-size:14px;color:var(--mute)}
 .ex a{font-size:14px;color:var(--blue);font-weight:600}
-:root[data-theme=dark] .ex a{color:#8fa2ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ex a{color:#8fa2ff}}
+:root[data-theme=dark] .ex a{color:#22e05a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ex a{color:#22e05a}}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .cal .h{font-size:13px;color:var(--mute);text-align:center}
 .cell{aspect-ratio:1;border:0;border-radius:10px;background:var(--card);font-size:14px;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column}
@@ -102,13 +102,41 @@ input[type=number]{width:110px}
 .srow .sl b{display:block;font-size:14px}.srow .sl small{color:var(--mute);font-size:12px}
 .srow input{font:inherit;font-size:16px;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);text-align:center;min-height:44px}
 .srow.wk .sl b{color:var(--blue)}
-:root[data-theme=dark] .srow.wk .sl b{color:#8fa2ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .srow.wk .sl b{color:#8fa2ff}}
+:root[data-theme=dark] .srow.wk .sl b{color:#22e05a}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .srow.wk .sl b{color:#22e05a}}
 .shead{display:grid;grid-template-columns:minmax(0,1fr) 84px 64px;gap:6px;font-size:12px;color:var(--mute);text-align:center}.shead span:first-child{text-align:start}
 .hrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .hrow b{font-family:Archivo,sans-serif}
 .hbars{display:flex;align-items:flex-end;gap:4px;height:90px;margin:12px 0}
 .hbars i{flex:1;max-width:36px;background:var(--blue);border-radius:4px 4px 0 0;min-height:3px}
 @media(prefers-reduced-motion:no-preference){.day,.cell,.chip{transition:background .15s}}
+
+/* tema: preto e verde, inspirado na referência */
+:root{color-scheme:dark;--bg:#000;--card:#121212;--ink:#f5f5f5;--mute:#9a9a9a;--blue:#22e05a;--blue2:#0f2a17;--orange:#22e05a;--orange2:#0f2a17;--line:#262626}
+header{background:#000;color:#fff;border-bottom:1px solid #1d1d1d;padding-top:22px}
+header .focus{background:#121212;color:#fff;border:1px solid #22e05a}
+header .sub{color:#c9c9c9}
+.big.w,.big.o,.big.p{background:#22e05a;color:#000;border:0}
+.big.done{background:transparent;border:2px solid #22e05a;color:#22e05a}
+.actions .big{background:transparent;border:2px solid #333;color:#fff}
+.actions .big.p{background:#22e05a;color:#000;border:0}
+.chip{border:1.5px solid #333;color:#fff;background:transparent}
+.chip[aria-pressed=true],.chip.o[aria-pressed=true]{background:#22e05a;border-color:#22e05a;color:#000}
+.day,.goal,.ex,.stat,.prow,.cell{background:#121212}
+.day.ok{background:#22e05a;color:#000}.day.ok .n,.day.ok .w{color:#000}
+.day.today,.cell.today{outline:2px solid #22e05a}
+.dot{background:#22e05a}
+.goal b,.stat b,h1,h2,h3{color:#fff}
+nav.tabs{background:#000;border-top:1px solid #1d1d1d}
+nav.tabs button{color:#9a9a9a;background:none;border:1px solid transparent}
+nav.tabs button[aria-current=page]{color:#22e05a;background:#0a0a0a;border:1px solid #22e05a}
+.tag,.lt{background:#0f2a17;color:#22e05a}
+.rpe button[aria-pressed=true]{background:#22e05a;color:#000}
+.srow.wk .sl b,.today-l,.ex a,.del{color:#22e05a}
+.panel{background:#000}
+.hint,.status,.goal small,.stat small{color:#9a9a9a}
+.bar{background:#262626}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#22e05a}
+input[type=number],textarea{background:#000;color:#fff;border-color:#333}
 </style>
 </head>
 <body>
@@ -143,7 +171,7 @@ input[type=number]{width:110px}
     <section>
       <div class="mhead"><button class="nav" id="prevM" aria-label="Mês anterior">‹</button><h2 id="mTitle" style="margin:0"></h2><button class="nav" id="nextM" aria-label="Próximo mês">›</button></div>
       <div class="cal" id="cal"></div>
-      <div class="legend"><span><i class="sq" style="background:#9fb0ff"></i>leve</span><span><i class="sq" style="background:#2448ff"></i>forte</span><span><i class="sq" style="background:#0f1f8a"></i>máximo</span><span><i class="dot"></i>cardio</span></div>
+      <div class="legend"><span><i class="sq" style="background:#7dffa6"></i>leve</span><span><i class="sq" style="background:#22e05a"></i>forte</span><span><i class="sq" style="background:#11873a"></i>máximo</span><span><i class="dot"></i>cardio</span></div>
       <div class="stats" id="mStats"></div>
     </section>
     <section>
@@ -284,7 +312,7 @@ const monday=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));r
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const plan=d=>(cfg.plan&&cfg.plan[d.getDay()])||DEF[d.getDay()];
 const isT=l=>l&&l.w&&ORDER.includes(l.w);
-const shade=e=>!e?'#5f78ff':e<=4?'#9fb0ff':e<=7?'#2448ff':'#0f1f8a';
+const shade=e=>!e?'#22e05a':e<=4?'#7dffa6':e<=7?'#22e05a':'#11873a';
 function weekCount(start){let t=0,c=0;for(let i=0;i<7;i++){const l=logs[key(addD(start,i))];if(isT(l))t++;if(l&&l.c)c++}return{t,c}}
 
 /* reposição: treinos planejados da semana que ainda não foram feitos, em ordem */
