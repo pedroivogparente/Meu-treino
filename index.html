@@ -137,6 +137,7 @@ nav.tabs button[aria-current=page]{color:#22e05a;background:#0a0a0a;border:1px s
 .bar{background:#262626}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#22e05a}
 input[type=number],textarea{background:#000;color:#fff;border-color:#333}
+.cell .adot{bottom:6px;width:7px;height:7px;background:var(--neon);box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 10px rgba(57,255,136,.8)}
 
 /* navegação e gráficos */
 nav.tabs{display:flex;justify-content:space-around}
@@ -264,7 +265,7 @@ input[type=number],textarea,select{background:rgba(0,0,0,.35) !important;border:
     <section>
       <div class="mhead"><button class="nav" id="prevM" aria-label="Mês anterior">‹</button><h2 id="mTitle" style="margin:0"></h2><button class="nav" id="nextM" aria-label="Próximo mês">›</button></div>
       <div class="cal" id="cal"></div>
-      <div class="legend"><span><i class="sq" style="background:#7dffa6"></i>leve</span><span><i class="sq" style="background:#22e05a"></i>forte</span><span><i class="sq" style="background:#11873a"></i>máximo</span><span><i class="dot"></i>cardio</span></div>
+      <div class="legend"><span><i class="sq" style="background:#7dffa6"></i>leve</span><span><i class="sq" style="background:#22e05a"></i>forte</span><span><i class="sq" style="background:#11873a"></i>máximo</span><span><i class="dot adot" style="position:static;display:inline-block;width:8px;height:8px"></i>dia com atividade</span></div>
       <div class="stats" id="mStats"></div>
     </section>
     <section>
@@ -529,7 +530,7 @@ function renderMonth(){
   for(let i=0;i<off;i++)h+='<span class="cell blank"></span>';
   let tt=0,cc=0,es=[];
   for(let d=1;d<=n;d++){const kk=key(new Date(y,m,d,12)),l=logs[kk],tr=isT(l);if(tr){tt++;if(l.e)es.push(l.e)}if(l&&l.c)cc++;
-    h+=`<button class="cell${kk===tk?' today':''}" data-k="${kk}" style="${tr?'background:'+shade(l.e)+';color:#fff':''}" aria-label="${d}${tr?' treino '+esc(W[l.w].n):''}">${d}${l&&l.c?'<i class="dot"></i>':''}</button>`}
+    h+=`<button class="cell${kk===tk?' today':''}" data-k="${kk}" style="${tr?'background:'+shade(l.e)+';color:#fff':''}" aria-label="${d}${tr?' treino '+esc(W[l.w].n):''}">${d}${(tr||(l&&l.c))?'<i class="dot adot"></i>':''}</button>`}
   $('cal').innerHTML=h;
   const avg=es.length?(es.reduce((a,b)=>a+b,0)/es.length).toFixed(1):'–';
   $('mStats').innerHTML=`<div class="stat"><b>${tt}</b><small>treinos</small></div><div class="stat"><b>${cc}</b><small>cardios</small></div><div class="stat"><b>${avg}</b><small>esforço médio</small></div>`;
